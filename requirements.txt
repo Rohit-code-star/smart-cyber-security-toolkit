@@ -1,0 +1,6 @@
+Flask
+gunicorn
+Werkzeug
+numpy
+pandas
+scikit-learn
