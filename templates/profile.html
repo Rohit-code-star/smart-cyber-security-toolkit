@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card glass-box" style="max-width: 700px; margin: 60px auto; padding: 30px;">
+    <h2 style="text-align:center;">👤 User Profile</h2>
+    <p style="text-align:center; font-size: 18px;">{{ user }}</p>
+
+    <div class="stats-box">
+        <div class="stat">📊 Total Scans: <b>{{ total_scans }}</b></div>
+        <div class="stat">⚠️ Threats Found: <b>{{ threats }}</b></div>
+        <div class="stat">✅ Safe Results: <b>{{ safe }}</b></div>
+    </div>
+
+    <h3>📜 Recent Scan History</h3>
+<table style="width:100%; margin-top:10px; text-align:center; border-collapse:collapse;">
+    <thead>
+        <tr style="color:#00eaff; font-weight:600;">
+            <th style="padding:8px;">Time</th>
+            <th style="padding:8px;">Type</th>
+            <th style="padding:8px;">Result</th>
+            <th style="padding:8px;">Confidence</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in logs %}
+        <tr style="background:rgba(0,255,255,0.05); border-bottom:1px solid rgba(0,255,255,0.1);">
+            <td style="padding:8px;">{{ item.timestamp }}</td>
+            <td style="padding:8px;">{{ item.type }}</td>
+            <td style="padding:8px;">
+                {{ item.result }}
+                {% if 'not' in item.result.lower() or 'legit' in item.result.lower() %}
+                    ✅
+                {% else %}
+                    ⚠️
+                {% endif %}
+            </td>
+            <td style="padding:8px;">
+                {{ item.confidence }}%
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{{ url_for('logout') }}" class="btn-auth">Logout</a>
+    </div>
+</div>
+
+{% endblock %}

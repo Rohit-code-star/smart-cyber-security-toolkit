@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-page">
+    <h1>🕵️‍♂️ Advanced Fake Profile Detector</h1>
+
+    <form method="POST">
+        <p>Enter profile metrics (followers, posts, bio stats etc.)</p>
+
+        {% for field in ['pos','flw','flg','bl','pic','lin','cl','cz','ni','erl','erc','lt','hc','pr','fo','cs','pi'] %}
+            <input type="number" step="any" name="{{field}}" placeholder="{{field}}" required><br>
+        {% endfor %}
+
+       <button type="submit" class="btn">Detect</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>{{ result.label }}</h3>
+
+            <div class="cyber-bar">
+                <div class="cyber-bar-fill" style="width: {{ result.confidence }}%;"></div>
+            </div>
+            <p style="font-size:14px; opacity:.8;">Confidence: {{ result.confidence }}%</p>
+        </div>
+
+        <a href="/" class="home-btn">← Back to Home</a>
+    {% endif %}
+</div>
+
+{% endblock %}

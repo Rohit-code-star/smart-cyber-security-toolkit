@@ -1,0 +1,132 @@
+/* ================= Cyber Terminal + Neon UI ================= */
+.dashboard-container {
+    padding: 20px;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Neon section title */
+.dashboard-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #00eaff;
+    text-shadow: 0 0 15px #00eaff;
+    margin-bottom: 15px;
+}
+
+/* Stats Grid */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Stat Card */
+.stat-card {
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0,255,255,0.4);
+    border-radius: 12px;
+    color: #00eaff;
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(0,255,255,0.25);
+    backdrop-filter: blur(8px);
+    transition: .3s ease;
+    font-size: 1.1rem;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(0,255,255,0.55);
+}
+
+/* Terminal Log Box */
+.terminal-box {
+    background: rgba(0,0,0,0.75);
+    border: 1px solid #00eaff;
+    padding: 18px;
+    border-radius: 12px;
+    color: #00eaff;
+    font-family: "Fira Code", monospace;
+    box-shadow: 0 0 15px rgba(0,255,255,0.4);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-line {
+    margin: 6px 0;
+    font-size: 0.95rem;
+}
+
+.log-timestamp {
+    color: #57ff9b;
+}
+
+.log-danger {
+    color: #ff4e6b;
+    text-shadow: 0 0 8px #ff4e6b;
+}
+
+.log-safe {
+    color: #3bffb3;
+    text-shadow: 0 0 8px #3bffb3;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+
+/* ===== Terminal Stream (smooth fast stream) ===== */
+.terminal-stream {
+  background: rgba(0,0,0,0.82);
+  border: 1px solid rgba(0,255,255,0.08);
+  padding: 14px;
+  border-radius: 10px;
+  color: #00eaff;
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  max-height: 300px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 18px rgba(0,255,255,0.06);
+}
+
+/* inner scroll area that actually moves */
+.terminal-stream .stream-window {
+  position: absolute;
+  inset: 14px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* each streaming line */
+.stream-line {
+  opacity: 0;
+  transform: translateY(6px);
+  white-space: pre-wrap;
+}
+
+/* visible class applied by JS to animate each line */
+.stream-line.show {
+  animation: slideIn 360ms ease-out forwards;
+}
+
+/* subtle color variations */
+.stream-line.safe { color: #3bffb3; text-shadow: 0 0 6px rgba(59,255,179,0.08); }
+.stream-line.warn { color: #ffd36b; text-shadow: 0 0 6px rgba(255,211,107,0.08); }
+.stream-line.danger { color: #ff6b6b; text-shadow: 0 0 8px rgba(255,107,107,0.12); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* auto-fade older lines (keeps UI clean) */
+.stream-line.old {
+  opacity: 0.15;
+  filter: blur(0.6px);
+  font-size: 0.92rem;
+}

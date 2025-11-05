@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/dashboard.css') }}">
+
+<div class="dashboard-container">
+
+    <h2 class="dashboard-title">🚨 Cyber Command Center</h2>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">🛡 Total Scans: {{ total_scans }}</div>
+        <div class="stat-card">⚠ Threats Found: {{ threats }}</div>
+        <div class="stat-card">✅ Safe Results: {{ safe }}</div>
+        <div class="stat-card">👤 User: {{ user }}</div>
+    </div>
+
+    <h3 style="color:#00eaff; margin-bottom:8px;">Live Threat Console</h3>
+
+     <div class="terminal-stream">
+    <div class="stream-window">
+      <!-- initial fallback content for non-js users -->
+      {% if logs %}
+        {% for log in logs %}
+          <div class="stream-line {% if 'phish' in log.result|lower or 'spam' in log.result|lower or 'fake' in log.result|lower %}danger{% elif 'susp' in log.result|lower %}warn{% else %}safe{% endif %}">
+            [{{ log.timestamp }}] $ {{ log.scan_type }} → {{ log.result }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="stream-line safe">No scan history yet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Embed logs as JSON for the JS streamer (use tojson for safety) -->
+  <script id="logs-data" type="application/json">{{ logs|tojson }}</script>
+
+  <!-- include the streamer script -->
+  <script src="{{ url_for('static', filename='js/dashboard_stream.js') }}"></script>
+</div>
+
+{% endblock %}

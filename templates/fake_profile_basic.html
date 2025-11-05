@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-page">
+    <h1>🧑‍💻 Basic Fake Profile Detector</h1>
+
+    <form method="POST" class="fake-profile-basic">
+
+        <input type="text" name="username" placeholder="Username" required><br>
+        <textarea name="bio" placeholder="Bio/About user..." required></textarea><br>
+
+        <input type="number" name="followers" placeholder="Followers count" required><br>
+        <input type="number" name="following" placeholder="Following count" required><br>
+        <input type="number" name="posts" placeholder="Posts count" required><br>
+
+        <label style="font-weight:600;">Profile Picture:</label>
+        <select name="pic">
+            <option value="1">Yes (DP available ✅)</option>
+            <option value="0">No (No DP ❌)</option>
+        </select><br><br>
+
+        <button type="submit" class="btn">Analyze</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+            <h3>{{ result.label }}</h3>
+
+            <div class="cyber-bar">
+                <div class="cyber-bar-fill" style="width: {{ result.confidence }}%;"></div>
+            </div>
+            <p style="font-size:14px; opacity:.8;">Confidence: {{ result.confidence }}%</p>
+        </div>
+
+        <a href="/" class="home-btn">← Back to Home</a>
+    {% endif %}
+</div>
+
+{% endblock %}

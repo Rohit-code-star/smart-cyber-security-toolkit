@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-page">
+    <h1>📱 Spam SMS Detector</h1>
+    <p class="desc">Paste an SMS message below and our model will analyze it.</p>
+
+    <form method="POST" class="form-box">
+        <textarea name="message" placeholder="Enter the SMS message here..." required>{{ request.form.get('message', '') }}</textarea>
+        <button type="submit" class="btn">Detect</button>
+    </form>
+
+    {% if result %}
+    <div class="result-box" style="margin-top:18px;">
+        {# detect spam by checking substring to handle labels with emojis #}
+        {% set label_lc = (result.label | default('')) | lower %}
+        {% if 'spam' in label_lc %}
+            <h3 style="color:#ff6b6b;">🚨 Spam Detected</h3>
+        {% else %}
+            <h3 style="color:#3bffb3;">✅ Not Spam</h3>
+        {% endif %}
+
+        <p style="margin-top:8px;"><strong>Message:</strong></p>
+        <pre style="white-space:pre-wrap; background:transparent; border:none; padding:0;">{{ result.message }}</pre>
+
+        <div class="cyber-bar" style="margin-top:12px;">
+            <div class="cyber-bar-fill" style="width: {{ result.confidence }}%;"></div>
+        </div>
+
+        <p style="font-size:14px; opacity:.8; margin-top:8px;">
+            Confidence: {{ result.confidence }}%
+        </p>
+    </div>
+
+    <a href="/" class="home-btn" style="margin-top:10px; display:inline-block;">⬅ Back to Home</a>
+    {% endif %}
+</div>
+
+{% endblock %}

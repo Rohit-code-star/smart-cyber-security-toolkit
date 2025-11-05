@@ -1,0 +1,202 @@
+/* ===== Navbar ===== */
+.top-nav {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.35);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+    box-shadow: 0 0 12px rgba(0,255,255,0.35);
+    z-index: 1000;
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--cyber-blue);
+    text-shadow: 0 0 12px var(--cyber-blue);
+    text-decoration: none;
+}
+
+/* ===== Buttons ===== */
+.btn, .auth-btn, button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-purple));
+    color: #001;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.15s ease-in-out;
+    box-shadow: 0 0 15px rgba(0,255,255,0.4);
+}
+.btn:hover, .auth-btn:hover, button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0,255,255,0.7);
+}
+
+/* ===== Glass Cards ===== */
+.tool-page, .card, .auth-box, .study-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,255,255,0.15);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 0 18px rgba(0,255,255,0.2);
+    backdrop-filter: blur(12px);
+}
+
+/* ===== Flash Message Toast ===== */
+.toast {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    background: var(--glass);
+    border: 1px solid var(--cyber-blue);
+    color: var(--text-light);
+    animation: fadeSlide 0.4s ease;
+}
+@keyframes fadeSlide {
+    from {opacity:0; transform: translateY(-10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* ==== Cyber Hero Text ==== */
+.hero {
+    text-align: center;
+    margin-top: 40px;
+}
+.cyber-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--cyber-blue);
+    text-shadow: 0 0 20px var(--cyber-blue);
+}
+.cyber-subtext {
+    margin-top: 8px;
+    font-size: 1.1rem;
+    color: #9ecfff;
+    opacity: .85;
+}
+
+/* ==== Tool Grid ==== */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 30px;
+}
+
+/* ==== Neon Cards ==== */
+.neon-card {
+    padding: 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    text-decoration: none;
+    color: var(--cyber-blue);
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    transition: 0.2s ease;
+    box-shadow: 0 0 10px rgba(0,255,255,0.2);
+}
+.neon-card:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: var(--cyber-blue);
+    box-shadow: 0 0 18px rgba(0,255,255,0.5);
+    color: white;
+}
+
+/* ===== Cyber Hacker Loader ===== */
+#loader-screen {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+}
+
+.hack-loader {
+    text-align: center;
+    color: #00eaff;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.hack-loader p { 
+    letter-spacing:.4px; 
+}
+
+.scan-line {
+    width: 200px;
+    height: 4px;
+    background: #00eaff;
+    margin: 12px auto;
+    animation: scanMove 1.2s infinite;
+    border-radius: 6px;
+    filter: drop-shadow(0 0 8px #00eaff);
+}
+@keyframes scanMove {
+    0% { transform: translateX(-80px); opacity:0.2; }
+    50% { transform: translateX(80px); opacity:1; }
+    100% { transform: translateX(-80px); opacity:0.2; }
+}
+
+/* ==== Confidence Bar ==== */
+.cyber-bar {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(0,255,255,0.3);
+    border-radius: 8px;
+    height: 10px;
+    margin: 10px 0;
+    width: 100%;
+    overflow: hidden;
+}
+.cyber-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00eaff, #6c63ff);
+    border-radius: 8px;
+    animation: fillGrow 0.8s ease-out;
+}
+@keyframes fillGrow {
+    from { width: 0; }
+    to { width: var(--final-width); }
+}
+
+/* === Result badges with pulse === */
+.badge {
+  display:inline-block;
+  padding:8px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  box-shadow: 0 0 14px rgba(0,255,255,.25);
+}
+.badge.success { background:#0b3b1b; color:#3bffb3; animation:pulseG 1.6s infinite; }
+.badge.warning { background:#3b310b; color:#ffd36b; animation:pulseY 1.6s infinite; }
+.badge.danger  { background:#3b0d0d; color:#ff9b9b; animation:pulseR 1.6s infinite; }
+@keyframes pulseG { 0%{box-shadow:0 0 10px rgba(59,255,179,.2);} 50%{box-shadow:0 0 18px rgba(59,255,179,.45);} 100%{box-shadow:0 0 10px rgba(59,255,179,.2);} }
+@keyframes pulseY { 0%{box-shadow:0 0 10px rgba(255,211,107,.18);} 50%{box-shadow:0 0 18px rgba(255,211,107,.4);} 100%{box-shadow:0 0 10px rgba(255,211,107,.18);} }
+@keyframes pulseR { 0%{box-shadow:0 0 10px rgba(255,107,107,.18);} 50%{box-shadow:0 0 18px rgba(255,107,107,.4);} 100%{box-shadow:0 0 10px rgba(255,107,107,.18);} }
+
+/* === Unified form look === */
+.tool-page form { margin-top: 10px; }
+.tool-page input, .tool-page textarea, .tool-page select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,255,255,0.25);
+  background: rgba(255,255,255,0.04);
+  color: #e6eef8;
+}
+.tool-page textarea { min-height: 130px; }

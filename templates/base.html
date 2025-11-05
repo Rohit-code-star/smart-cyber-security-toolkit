@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Cyber Security Toolkit" }}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<!-- ✅ Cyber Navbar -->
+<nav class="top-nav">
+    <!-- Left branding -->
+    <div class="nav-left">
+        <span class="cyber-logo">🛡</span>
+        <a href="{{ url_for('home') }}" class="btn-auth">CyberToolkit</a>
+    </div>
+
+    {% if session.get('user') %}
+
+        <!-- Center user info -->
+        <div class="nav-center">
+            <span class="user-icon">👨‍💻</span>
+            <span class="username">{{ session['user'] }}</span>
+        </div>
+
+        <!-- Right actions -->
+        <div class="nav-right">
+            <!-- Theme toggle -->
+            <button id="btn-theme" class="theme-toggle-btn">🌙</button>
+
+            <!-- Menu dropdown -->
+            <div class="dropdown">
+                <button class="menu-btn">☰</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('profile') }}">👤 Profile</a>
+                    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <!-- Guest view -->
+        <div class="nav-right">
+            <a href="{{ url_for('login') }}" class="btn-auth">Login</a>
+            <a href="{{ url_for('signup') }}" class="btn-auth">Sign-Up</a>
+            <button id="btn-theme" class="theme-toggle-btn">🌙</button>
+        </div>
+    {% endif %}
+</nav>
+
+<div class="main-container">
+    <!-- Flash Toast Messages -->
+   {% with messages = get_flashed_messages(with_categories=true) %}
+       {% if messages %}
+           <div style="position: fixed; top: 85px; right: 20px; z-index: 2000;">
+           {% for category, msg in messages %}
+                <div 
+                  class="toast"
+                  style="
+                       border-color: 
+                       {% if category == 'success' %}#00ffb3
+                       {% elif category == 'danger' %}#ff4d4d
+                       {% else %}#00eaff
+                       {% endif %};
+                       box-shadow: 0 0 12px rgba(0,255,255,.4);
+                       margin-bottom: 10px;
+                    "
+                 >
+                    {{ msg }}
+                </div>
+ 
+            {% endfor %}
+            </div>
+        {% endif %}
+   {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+</div>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+<div id="loader-screen" style="display:none;">
+    <div class="hack-loader">
+        <p>Initializing Cyber Scan...</p>
+        <div class="scan-line"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Developed by <strong>Rohit Singh Kushwaha</strong> | 🛡 Cyber Security Enthusiast  
+    <br>📧 kushwaharohitsingh53@gmail.com</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-page">
+    <h1>⚠️ Phishing URL Detector</h1>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="https://example.com/..." required>
+        <button type="submit" class="btn">Detect</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box">
+
+            {% if result.error %}
+                <p style="color:#ff6b6b;">Error: {{ result.error }}</p>
+            {% else %}
+                {% if result.label == 'phishing' %}
+                    <h3 style="color:#ff6b6b;">🚨 Phishing Detected</h3>
+                {% else %}
+                    <h3 style="color:#3bffb3;">✅ Safe / Legitimate URL</h3>
+                {% endif %}
+
+                <p>URL: <strong>{{ result.url }}</strong></p>
+
+                <div class="cyber-bar">
+                    <div class="cyber-bar-fill" 
+                         style="width: {{ (result.probability * 100) | round(2) }}%;">
+                    </div>
+                </div>
+                
+                <p style="font-size:14px; opacity:.8;">
+                    Confidence: {{ (result.probability * 100) | round(2) }}%
+                </p>
+
+                <p class="hint">
+                    Note: AI predictions may flag tracking links or shortened URLs.
+                </p>
+            {% endif %}
+        </div>
+
+        <a href="/" class="home-btn">⬅ Back to Home</a>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-page">
+  <h1>📰 Fake News Detector</h1>
+
+  <form method="POST">
+    <textarea name="text" placeholder="Paste article title + body here..." required></textarea><br>
+    <button type="submit" class="btn">Check</button>
+  </form>
+
+  {% if result %}
+      {% if result.error %}
+        <p style="color:red">{{ result.error }}</p>
+      {% else %}
+        <div class="result-box">
+          <h3>{{ result.label }}</h3>
+
+          <div class="cyber-bar">
+            <div class="cyber-bar-fill" style="width: {{ result.confidence }}%;"></div>
+          </div>
+          <p style="font-size:14px; opacity:.8;">Confidence: {{ result.confidence }}%</p>
+
+          <p><strong>Snippet:</strong> {{ result.text[:300] }}{% if result.text|length>300 %}...{% endif %}</p>
+        </div>
+      {% endif %}
+      <a href="/" class="home-btn">← Back to Home</a>
+  {% endif %}
+</div>
+
+{% endblock %}
