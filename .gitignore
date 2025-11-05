@@ -1,0 +1,6 @@
+data/*.csv
+*.pkl
+*.db
+*.cfg
+__pycache__/
+instance/
